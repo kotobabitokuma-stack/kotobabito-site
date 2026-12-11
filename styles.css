@@ -297,6 +297,7 @@ body.modal-open { overflow: hidden; }
   .hero-orbit-nav__youtube { --entrance-delay: 9.15s; top: 35%; right: 22%; }
   .hero-orbit-nav__movie { --entrance-delay: 9.35s; right: 30%; bottom: 16%; }
   .hero-orbit-nav__friends { --entrance-delay: 9.55s; bottom: 10%; left: 35%; }
+  .hero-orbit-nav__pi { --entrance-delay: 9.75s; right: 30%; bottom: 16%; }
   .hero-orbit-nav__contact { --entrance-delay: 9.75s; top: 56%; left: 19%; }
 
   .home-intro-seen .home-page .hero-message {
