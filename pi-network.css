@@ -57,6 +57,9 @@
 .pi-steps { padding-inline-start: 1.5rem; }
 .pi-steps > li { padding-inline-start: .25rem; margin-block: 1.5rem; }
 .pi-steps p { margin-block: .45rem; }
+.pi-explanation-points { padding-inline-start: 1.25rem; }
+.pi-explanation-points li + li { margin-top: .65rem; }
+.pi-explanation-points strong { display: block; }
 .pi-steps > li::marker { color: var(--pi-accent); font-weight: 700; }
 .pi-signup-methods {
   list-style: none;
