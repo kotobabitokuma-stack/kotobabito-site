@@ -447,7 +447,8 @@ body.modal-open { overflow: hidden; }
 @media (min-width: 901px) {
   /* Let the larger circle use the full viewport, including the otherwise empty header. */
   .home-page .site-header { background: transparent; }
-  .home-page .hero::after { inset: 0; background-position: center; }
+  .home-page .hero-background { background-size: clamp(576px, 61.2vw, 936px) auto; }
+  .home-page .hero::after { inset: 0; background-position: center; opacity: .25; }
 }
 
 @media (max-width: 900px) {
