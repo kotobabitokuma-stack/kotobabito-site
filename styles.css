@@ -438,7 +438,7 @@ body.modal-open { overflow: hidden; }
   position: absolute;
   inset: var(--header-height) 0 0;
   z-index: -1;
-  background: url("rainbow-enso.webp") center / min(clamp(480px, 52vw, 790px), calc(100svh - var(--header-height) - 24px)) auto no-repeat;
+  background: url("rainbow-enso.webp") center / min(clamp(550px, 60vw, 910px), calc(100svh - var(--header-height) + 32px)) auto no-repeat;
   mix-blend-mode: multiply;
   opacity: .30;
   pointer-events: none;
@@ -446,7 +446,7 @@ body.modal-open { overflow: hidden; }
 
 @media (max-width: 900px) {
   .home-page .hero::after {
-    background-size: min(85vw, 520px) auto;
+    background-size: min(95vw, 590px) auto;
     opacity: .22;
   }
 }
