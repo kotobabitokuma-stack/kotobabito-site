@@ -438,7 +438,7 @@ body.modal-open { overflow: hidden; }
   position: absolute;
   inset: var(--header-height) 0 0;
   z-index: -1;
-  background: url("rainbow-enso.webp") center / min(clamp(630px, 70vw, 1050px), calc(100svh - 16px)) auto no-repeat;
+  background: url("rainbow-enso.webp") center / min(clamp(756px, 84vw, 1260px), 105svh) auto no-repeat;
   mix-blend-mode: multiply;
   opacity: .30;
   pointer-events: none;
@@ -447,7 +447,7 @@ body.modal-open { overflow: hidden; }
 @media (min-width: 901px) {
   /* Let the larger circle use the full viewport, including the otherwise empty header. */
   .home-page .site-header { background: transparent; }
-  .home-page .hero::after { inset: 0; background-position: center calc(50% + 4px); }
+  .home-page .hero::after { inset: 0; background-position: center; }
 }
 
 @media (max-width: 900px) {
