@@ -298,6 +298,7 @@ body.modal-open { overflow: hidden; }
   .hero-orbit-nav__movie { --entrance-delay: 9.35s; right: 30%; bottom: 16%; }
   .hero-orbit-nav__friends { --entrance-delay: 9.55s; bottom: 10%; left: 35%; }
   .hero-orbit-nav__pi { --entrance-delay: 9.75s; right: 30%; bottom: 16%; }
+  .hero-orbit-nav__kotonoha { --entrance-delay: 9.95s; top: 56%; left: 19%; }
   .hero-orbit-nav__contact { --entrance-delay: 9.75s; top: 56%; left: 19%; }
 
   .home-intro-seen .home-page .hero-message {
@@ -416,4 +417,15 @@ body.modal-open { overflow: hidden; }
   .home-page .hero-message { opacity: 1; transform: none; animation: none; }
   .hero-orbit-nav a { opacity: 1; visibility: visible; transform: none; animation: none; }
   .coming-soon-modal { transition: none; }
+}
+
+/* Keep the eight-link navigation comfortable on narrow desktop and short mobile screens. */
+@media (min-width:901px) and (max-width:1190px) {
+  .site-nav { gap:14px; margin-left:24px; font-size:12px; letter-spacing:.03em; }
+}
+@media (max-width:900px) {
+  .site-nav { overflow-y:auto; }
+}
+@media (max-width:900px) and (max-height:740px) {
+  .site-nav { gap:10px; padding-top:90px; padding-bottom:24px; justify-content:flex-start; }
 }
