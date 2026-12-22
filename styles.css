@@ -449,9 +449,24 @@ body.modal-open { overflow: hidden; }
   .home-page .site-header { background: transparent; }
   .home-page .hero-background {
     background-size: clamp(518.4px, 55.08vw, 842.4px) auto;
-    background-position: center calc(50% - 36px);
+    background-position: center calc(50% - 64px);
   }
-  .home-page .hero::after { inset: 0; background-position: center; opacity: .20; }
+  .home-page .hero::after {
+    inset: 0;
+    background-position: center;
+    opacity: .20;
+    animation: rainbow-enso-entrance 1.6s ease 7.2s both;
+  }
+  .home-intro-seen .home-page .hero::after { animation: none; }
+}
+
+@keyframes rainbow-enso-entrance {
+  from { opacity: 0; }
+  to { opacity: .20; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero::after { animation: none; }
 }
 
 @media (max-width: 900px) {
