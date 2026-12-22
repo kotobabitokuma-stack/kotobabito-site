@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap");
 
 :root {
   --ink: #292927;
@@ -263,8 +263,10 @@ body.modal-open { overflow: hidden; }
 
   .hero-orbit-nav a {
     position: absolute;
-    color: var(--muted-ink);
-    font-size: calc(clamp(15px, 1.18vw, 18px) + 2pt);
+    color: var(--ink);
+    font-weight: 600;
+    text-shadow: 0 0 4px #fff, 0 0 8px #fff;
+    font-size: calc(clamp(15px, 1.18vw, 18px) + 3pt);
     letter-spacing: .16em;
     white-space: nowrap;
     opacity: 0;
@@ -428,4 +430,23 @@ body.modal-open { overflow: hidden; }
 }
 @media (max-width:900px) and (max-height:740px) {
   .site-nav { gap:10px; padding-top:90px; padding-bottom:24px; justify-content:flex-start; }
+}
+
+/* Rainbow ensō connects the homepage destinations without obscuring the calligraphy. */
+.home-page .hero::after {
+  content: "";
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  z-index: -1;
+  background: url("rainbow-enso.webp") center / min(clamp(480px, 52vw, 790px), calc(100svh - var(--header-height) - 24px)) auto no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .30;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .home-page .hero::after {
+    background-size: min(85vw, 520px) auto;
+    opacity: .22;
+  }
 }
