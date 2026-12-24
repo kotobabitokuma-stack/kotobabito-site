@@ -58,3 +58,13 @@
   .story { font-size:16px; line-height:2; }
 }
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+
+/* Localized article navigation and portrait exceptions. */
+.article-heading-links { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:30px; }
+.article-heading-links .room-back { margin-bottom:0; }
+.article-language { color:var(--accent); font-size:14px; border-bottom:1px solid currentColor; }
+.entry-language-links { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 24px; }
+.entry-image--portrait img { object-position:center top; }
+.article-portrait--portrait { max-width:430px; }
+
+.room .title-phrase { display:inline-block; font:inherit; letter-spacing:inherit; white-space:nowrap; }
