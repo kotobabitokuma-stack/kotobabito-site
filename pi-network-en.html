@@ -22,11 +22,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://kotobabito.com/pi-network-og-start.jpg">
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PMWLNDNH3"></script>
+  <script src="/analytics-visitor.js?v=20261228"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PMWLNDNH3"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    gtag('set', window.KotobabitoAnalytics ? window.KotobabitoAnalytics.parameters() : { visitor_type: 'public', ai_referral_source: 'not_detected' });
+      gtag('js', new Date());
 
     gtag('config', 'G-5PMWLNDNH3');
   </script>

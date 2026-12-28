@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>アクセス計測のブラウザ設定｜KOTOBABITO</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#faf7f3;color:#352f2c;font:16px/1.65 system-ui,sans-serif}
+    main{max-width:600px;margin:clamp(18px,6vw,64px) auto;padding:clamp(16px,5vw,32px)}
+    h1{font-size:clamp(22px,5vw,30px);line-height:1.35} .panel{padding:24px 20px;background:#fff;border:1px solid #e3d7cd;border-radius:16px}
+    #status{font-weight:700;color:#65458c} .actions{display:flex;gap:12px;flex-wrap:wrap}
+    button,a.home{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+    button{border:1px solid #65458c;background:#65458c;color:#fff} button.secondary{background:#fff;color:#65458c}
+    button:disabled{opacity:.55;cursor:default} button:focus-visible,a:focus-visible{outline:3px solid #8c65b4;outline-offset:3px}
+    a.home{color:#65458c;padding-left:0} .note{font-size:14px;color:#605753}
+  </style>
+  <script src="/analytics-visitor.js?v=20261228" defer></script>
+</head>
+<body>
+  <main>
+    <p>KOTOBABITO</p>
+    <h1>アクセス計測のブラウザ設定</h1>
+    <div class="panel">
+      <p id="status" role="status" aria-live="polite">確認中…</p>
+      <p>自分の確認アクセスを一般訪問者と区別したい場合は、このブラウザを管理者アクセスとして登録してください。</p>
+      <div class="actions">
+        <button id="register" type="button" disabled>管理者として登録</button>
+        <button id="unregister" type="button" class="secondary" disabled>登録を解除</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <p class="note">この設定はアクセス解析用で、ログインや管理権限ではありません。登録はブラウザごとに必要です。データを消去した場合やシークレットモードでは再登録してください。氏名・メールアドレスなどは入力・送信しません。</p>
+    </div>
+    <a class="home" href="/">公式ホームページへ戻る →</a>
+    <noscript>この設定にはJavaScriptが必要です。</noscript>
+  </main>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      const api = window.KotobabitoAnalytics;
+      const status = document.getElementById('status');
+      const message = document.getElementById('message');
+      if (!api) { status.textContent = '設定を読み込めませんでした。再読み込みしてください。'; return; }
+      function render() {
+        const admin = api.visitorType() === 'admin';
+        status.textContent = admin ? '現在：管理者アクセス' : '現在：一般訪問者アクセス';
+        document.getElementById('register').disabled = admin;
+        document.getElementById('unregister').disabled = !admin;
+      }
+      function change(enabled) {
+        const ok = api.setAdmin(enabled);
+        message.textContent = ok ? (enabled ? '登録しました。次のページから管理者として記録します。' : '解除しました。次のページから一般訪問者として記録します。') : '保存または解除できませんでした。ブラウザの保存設定をご確認ください。';
+        render();
+      }
+      document.getElementById('register').addEventListener('click', () => change(true));
+      document.getElementById('unregister').addEventListener('click', () => change(false));
+      window.addEventListener('pageshow', render);
+      window.addEventListener('storage', render);
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -15,10 +15,12 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://kotobabito.com/%E3%83%95%E3%82%9A%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E6%A8%AA.png" />
     <!-- Google tag (gtag.js) -->
+    <script src="/analytics-visitor.js?v=20261228"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PMWLNDNH3"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('set', window.KotobabitoAnalytics ? window.KotobabitoAnalytics.parameters() : { visitor_type: 'public', ai_referral_source: 'not_detected' });
       gtag('js', new Date());
 
       gtag('config', 'G-5PMWLNDNH3');
