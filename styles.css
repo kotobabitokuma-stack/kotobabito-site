@@ -475,39 +475,3 @@ body.modal-open { overflow: hidden; }
     opacity: .22;
   }
 }
-
-/* Shared bilingual blog navigation: language choice is distinct from reading. */
-.blog-language-actions,
-.blog-heading-links {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-}
-.blog-language-actions { margin-top: 18px; }
-.blog-heading-links { margin-bottom: 24px; }
-.blog-heading-back { display: inline-block; font-size: 14px; color: #795438; }
-.blog-language-actions .tsuzuru-card__link,
-.blog-language-actions .entry-link { margin-top: 0; }
-.blog-language-link {
-  margin-inline-start: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: .25em;
-  justify-content: center;
-  padding: 8px 13px;
-  min-height: 44px;
-  box-sizing: border-box;
-  border: 1px solid #9b8d79;
-  border-radius: 5px;
-  color: #654e35;
-  background: transparent;
-  font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: .03em;
-  text-decoration: none;
-}
-.blog-language-link:hover { background: #eee6d8; text-decoration: none; }
-.blog-language-link:focus-visible { outline: 2px solid #795438; outline-offset: 3px; }
-.room .blog-heading-links .room-back { margin-bottom: 0; }
