@@ -475,3 +475,30 @@ body.modal-open { overflow: hidden; }
     opacity: .22;
   }
 }
+
+/* Film announcement in the otherwise open homepage header, clear of the orbit menu. */
+.home-film-announcement {
+  display: flex; flex-direction: column; gap: 3px; align-items: flex-start;
+  margin-left: auto; padding: 7px 12px; border-left: 2px solid #a58c55;
+  line-height: 1.35; letter-spacing: .04em; color: #292927; min-width: 0;
+}
+.home-film-announcement__title { font-size: clamp(13px, 1.5vw, 18px); font-weight: 600; }
+.home-film-announcement__date { font: 11px/1.45 system-ui,sans-serif; color:#77613b; }
+.home-film-announcement:hover, .home-film-announcement:focus-visible { background: #f7f3e9; }
+@media (max-width:900px) {
+  .home-film-announcement { margin-right:12px; padding:5px 8px; }
+  .home-film-announcement__title { font-size:13px; }
+  .home-film-announcement__date { font-size:10px; }
+}
+@media (max-width:360px) {
+  .home-film-announcement { margin-right:4px; padding:4px 5px; }
+  .home-film-announcement__title { font-size:12px; }
+  .home-film-announcement__date { font-size:9px; }
+}
+@media (min-width:901px) and (max-width:1380px) {
+  .site-nav { gap:clamp(8px, 1.25vw, 18px); margin-left:20px; font-size:12px; letter-spacing:.02em; }
+}
+@media (max-width:900px) {
+  .site-nav { justify-content:flex-start; gap:clamp(8px, 2vh, 22px); padding-top:calc(var(--header-height) + 24px); padding-bottom:24px; }
+  .no-js .site-nav { padding:8px 0 24px; }
+}
