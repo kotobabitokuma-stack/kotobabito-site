@@ -7,7 +7,7 @@
   const fields={word:10,reason:60,goal:60,name:20};
   const supportedZodiac={2027:'word-card-assets/2027-sheep.png'};
   const assets={};
-  let design='dark', renderId=0, saving=false;
+  let design='dark', renderId=0, saving=false, prepared=null;
   let dateKey='', zodiacYear=null, date=null, available=false;
   const split = value => typeof Intl.Segmenter==='function' ? [...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(value)].map(x=>x.segment) : Array.from(value);
   const limited=(value,n)=>split(value).slice(0,n).join('');
@@ -106,10 +106,10 @@
   function schedule(){if(!renderId)renderId=requestAnimationFrame(render);}
   function updateCounts(){Object.entries(fields).forEach(([id,n])=>{$(id+'-count').textContent=split($(id).value).length+' / '+n;});}
   for(const [id,n] of Object.entries(fields)){const el=$(id);let composing=false;
-    const update=()=>{if(!composing){const clean=limited(el.value,n);if(clean!==el.value)el.value=clean;}updateCounts();schedule();};
+    const update=()=>{if(!composing){const clean=limited(el.value,n);if(clean!==el.value)el.value=clean;}clearPrepared();updateCounts();schedule();};
     el.addEventListener('compositionstart',()=>composing=true);el.addEventListener('compositionend',()=>{composing=false;update();});el.addEventListener('input',update);
   }
-  function chooseDesign(d){design=d;document.querySelectorAll('[data-design]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.design===d)));schedule();}
+  function chooseDesign(d){clearPrepared();design=d;document.querySelectorAll('[data-design]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.design===d)));schedule();}
   document.querySelectorAll('[data-design]').forEach(b=>b.addEventListener('click',()=>chooseDesign(b.dataset.design)));
   function canvasBlob(type){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('画像の作成に失敗しました。')),type));}
   async function makePdf(){
@@ -127,23 +127,58 @@
     const draw='q\n288 0 0 432 0 0 cm\n/Im0 Do\nQ\n';obj(5,['<< /Length '+enc.encode(draw).length+' >>\nstream\n'+draw+'endstream']);
     const xref=pos;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');return new Blob(chunks,{type:'application/pdf'});
   }
+  function clearPrepared(){prepared=null;$('save-prepared').hidden=true;}
+  function download(file){
+    const link=document.createElement('a'),url=URL.createObjectURL(file);
+    link.href=url;link.download=file.name;link.rel='noopener';link.target='_blank';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    $('save-status').textContent='保存を開始しました。プレビューが開いた場合は共有メニューから保存し、元の画面に戻ってもう一方の形式も保存できます。';
+  }
+  function canShare(file){
+    try{return navigator.maxTouchPoints>0&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}
+    catch{return false;}
+  }
+  async function tryShare(file){
+    try{
+      await navigator.share({files:[file]});
+      $('save-status').textContent='共有メニューを閉じました。選んだ保存先をご確認ください。';
+      return true;
+    }catch(e){
+      if(e?.name==='AbortError'){
+        $('save-status').textContent='保存をキャンセルしました。もう一度保存できます。';return true;
+      }
+      return false;
+    }
+  }
+  function offerPrepared(file){
+    prepared=file;$('save-prepared').hidden=false;
+    $('save-status').textContent='ファイルができました。「保存先を選ぶ」を押して保存してください。';
+  }
   async function save(ext){
     if(saving||!values().word)return;
+    clearPrepared();
     if(renderId)cancelAnimationFrame(renderId);refreshDate();render();
-    // Open a download window only if the platform lacks download support. Never transmit.
     saving=true;$('save-png').disabled=$('save-pdf').disabled=true;$('save-status').textContent='保存ファイルを作成中…';
     try{
       const blob=ext==='png'?await canvasBlob('image/png'):await makePdf();
-      const link=document.createElement('a'),url=URL.createObjectURL(blob);
-      link.href=url;link.download='KOTOBABITO-'+dateKey.replace(/\./g,'-')+'.'+ext;link.rel='noopener';link.target='_blank';
-      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('save-status').textContent='保存を開始しました。ダウンロードまたは共有メニューをご確認ください。';
+      const file=new File([blob],'KOTOBABITO-'+dateKey.replace(/\./g,'-')+'.'+ext,{type:blob.type});
+      if(canShare(file)){
+        if(navigator.userActivation?.isActive===false||!await tryShare(file))offerPrepared(file);
+      }else download(file);
     }catch(e){$('save-status').textContent='保存できませんでした。もう一度お試しください。';}
     finally{saving=false;schedule();}
   }
+  $('save-prepared').addEventListener('click',async()=>{
+    if(saving||!prepared)return;
+    const file=prepared;clearPrepared();saving=true;render();
+    try{if(!await tryShare(file))download(file);}
+    catch(e){$('save-status').textContent='保存できませんでした。もう一度お試しください。';}
+    finally{saving=false;schedule();}
+  });
   $('save-png').addEventListener('click',()=>save('png'));$('save-pdf').addEventListener('click',()=>save('pdf'));
-  function reset(){for(const id of Object.keys(fields))$(id).value='';chooseDesign('dark');updateCounts();$('save-status').textContent='';}
-  // No user values in URLs/storage; clear transient fields when navigating away,
-  // including a back-forward cache restoration.
-  addEventListener('pagehide',reset);addEventListener('pageshow',e=>{if(e.persisted)reset();refreshDate();schedule();});
+  // Keep transient editor contents in the current document, including when
+  // iOS temporarily opens a download preview or restores this tab from cache.
+  // No values are written to browser storage, cookies, URLs or the server.
+  addEventListener('pageshow',()=>{refreshDate();schedule();});
   refreshDate();updateCounts();render();setInterval(()=>{if(refreshDate())schedule();},30000);
 })();
