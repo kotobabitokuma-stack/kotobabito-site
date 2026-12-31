@@ -475,3 +475,11 @@ body.modal-open { overflow: hidden; }
     opacity: .22;
   }
 }
+
+
+/* Word of the Year: independent, compact home entrance outside the circular navigation. */
+.home-word-card{position:absolute;z-index:2;bottom:clamp(12px,2vh,24px);right:clamp(18px,4vw,64px);display:flex;align-items:center;gap:8px;white-space:nowrap;color:#59472d;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #b4a286;background:#fffdf6ed;border-radius:6px;padding:10px 14px;letter-spacing:.04em}
+.home-word-card span:first-child{font-size:10px;font-weight:400;color:#72624a}
+.home-word-card:focus-visible{outline:2px solid #9a793d;outline-offset:3px}
+@media (min-width:901px) and (max-width:1450px){.site-nav{gap:clamp(10px,1.35vw,19px);margin-left:18px;font-size:12px;letter-spacing:.025em}}
+@media (max-width:900px){.home-word-card{font-size:13px;right:50%;transform:translateX(50%);bottom:22px}}
