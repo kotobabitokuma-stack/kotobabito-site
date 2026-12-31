@@ -257,6 +257,9 @@ body.modal-open { overflow: hidden; }
   .hero-orbit-nav {
     position: absolute;
     inset: calc(var(--header-height) + 2vh) 4vw 2vh;
+    /* A small, capped outward offset keeps the ring menu airy on desktop. */
+    --orbit-spread: clamp(16px, 2.2vw, 34px);
+    --orbit-rise: clamp(6px, 1.1vh, 12px);
     display: block;
     pointer-events: none;
   }
@@ -293,14 +296,14 @@ body.modal-open { overflow: hidden; }
     transform-origin: left;
   }
 
-  .hero-orbit-nav__profile { --entrance-delay: 8.55s; top: 17%; left: 29%; }
-  .hero-orbit-nav__kindle { --entrance-delay: 8.75s; top: 10%; right: 33%; }
-  .hero-orbit-nav__tsuzuru { --entrance-delay: 8.95s; top: 36%; left: 21%; }
-  .hero-orbit-nav__youtube { --entrance-delay: 9.15s; top: 35%; right: 22%; }
+  .hero-orbit-nav__profile { --entrance-delay: 8.55s; top: calc(17% - var(--orbit-rise)); left: calc(29% - var(--orbit-spread)); }
+  .hero-orbit-nav__kindle { --entrance-delay: 8.75s; top: calc(10% - var(--orbit-rise)); right: calc(33% - var(--orbit-spread)); }
+  .hero-orbit-nav__tsuzuru { --entrance-delay: 8.95s; top: 36%; left: calc(21% - var(--orbit-spread)); }
+  .hero-orbit-nav__youtube { --entrance-delay: 9.15s; top: 35%; right: calc(22% - var(--orbit-spread)); }
   .hero-orbit-nav__movie { --entrance-delay: 9.35s; right: 30%; bottom: 16%; }
-  .hero-orbit-nav__friends { --entrance-delay: 9.55s; bottom: 10%; left: 35%; }
-  .hero-orbit-nav__pi { --entrance-delay: 9.75s; right: 30%; bottom: 16%; }
-  .hero-orbit-nav__kotonoha { --entrance-delay: 9.95s; top: 56%; left: 19%; }
+  .hero-orbit-nav__friends { --entrance-delay: 9.55s; bottom: 10%; left: calc(35% - var(--orbit-spread) / 2); }
+  .hero-orbit-nav__pi { --entrance-delay: 9.75s; right: calc(30% - var(--orbit-spread)); bottom: 16%; }
+  .hero-orbit-nav__kotonoha { --entrance-delay: 9.95s; top: 56%; left: calc(19% - var(--orbit-spread)); }
   .hero-orbit-nav__contact { --entrance-delay: 9.75s; top: 56%; left: 19%; }
 
   .home-intro-seen .home-page .hero-message {
