@@ -199,6 +199,11 @@ body.modal-open { overflow: hidden; }
   pointer-events: none;
 }
 
+/* Use a pixel-identical native-resolution lossless derivative on home only. */
+.home-page .hero-background {
+  background-image: image-set(url("site-images/home-enso.webp") type("image/webp"), url("%E7%92%B0.PNG") type("image/png"));
+}
+
 .hero-message {
   width: 100%;
   max-width: 920px;
