@@ -47,7 +47,16 @@
         player.title = name + ' — YouTube再生リスト';
         player.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(this.getAttribute('data-playlist')) + '&autoplay=0&playsinline=1&rel=0';
         external.href = this.href;
-        external.innerHTML = name + 'をYouTubeで見る <span aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開く）</span>';
+        // Render the playlist name as text, never as executable HTML.
+        external.textContent = name + 'をYouTubeで見る ';
+        var arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        var screenReader = document.createElement('span');
+        screenReader.className = 'sr-only';
+        screenReader.textContent = '（新しいタブで開く）';
+        external.appendChild(arrow);
+        external.appendChild(screenReader);
       }
       viewer.hidden = false;
       title.focus({ preventScroll: true });
