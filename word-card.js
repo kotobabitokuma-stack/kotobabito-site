@@ -7,7 +7,8 @@
   const fields={word:10,reason:60,goal:60,name:20};
   const supportedZodiac={2027:'word-card-assets/2027-sheep.png'};
   const assets={};
-  let design='dark', renderId=0, saving=false, prepared=null;
+  let design='dark', renderId=0, saving=false, prepared=null, androidUrl=null;
+  const android=/Android/i.test(navigator.userAgent)&&!!$('android-save');
   let dateKey='', zodiacYear=null, date=null, available=false;
   const split = value => typeof Intl.Segmenter==='function' ? [...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(value)].map(x=>x.segment) : Array.from(value);
   const limited=(value,n)=>split(value).slice(0,n).join('');
@@ -127,7 +128,27 @@
     const draw='q\n288 0 0 432 0 0 cm\n/Im0 Do\nQ\n';obj(5,['<< /Length '+enc.encode(draw).length+' >>\nstream\n'+draw+'endstream']);
     const xref=pos;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');return new Blob(chunks,{type:'application/pdf'});
   }
-  function clearPrepared(){prepared=null;$('save-prepared').hidden=true;}
+  function clearPrepared(){
+    prepared=null;$('save-prepared').hidden=true;
+    if($('android-save')){
+      $('android-save').hidden=true;$('android-download').removeAttribute('href');
+      $('android-image').removeAttribute('src');$('android-preview').hidden=true;$('android-preview').open=false;
+    }
+    if(androidUrl){const old=androidUrl;androidUrl=null;setTimeout(()=>URL.revokeObjectURL(old),60000);}
+  }
+  function offerAndroidDownload(file){
+    // Android's share sheet may not have a local-save destination; keep a genuine
+    // download link available for another explicit tap, even if auto-download fails.
+    androidUrl=URL.createObjectURL(file);
+    const link=$('android-download'), png=file.type==='image/png';
+    link.href=androidUrl;link.download=file.name;
+    link.textContent=(png?'PNG':'PDF')+'をダウンロード';
+    $('android-save').hidden=false;
+    $('android-preview').hidden=!png;
+    if(png)$('android-image').src=androidUrl;
+    $('save-status').textContent='保存ファイルができました。ダウンロード後は端末の「ダウンロード」フォルダをご確認ください。';
+    if(navigator.userActivation?.isActive!==false)link.click();
+  }
   function download(file){
     const link=document.createElement('a'),url=URL.createObjectURL(file);
     link.href=url;link.download=file.name;link.rel='noopener';link.target='_blank';
@@ -162,7 +183,8 @@
     try{
       const blob=ext==='png'?await canvasBlob('image/png'):await makePdf();
       const file=new File([blob],'KOTOBABITO-'+dateKey.replace(/\./g,'-')+'.'+ext,{type:blob.type});
-      if(canShare(file)){
+      if(android){offerAndroidDownload(file);}
+      else if(canShare(file)){
         if(navigator.userActivation?.isActive===false||!await tryShare(file))offerPrepared(file);
       }else download(file);
     }catch(e){$('save-status').textContent='保存できませんでした。もう一度お試しください。';}

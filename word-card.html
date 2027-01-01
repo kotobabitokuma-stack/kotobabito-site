@@ -15,8 +15,8 @@
 <meta property="og:site_name" content="KOTOBABITO">
 <meta property="og:image" content="https://kotobabito.com/kotonoha-room-og-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="word-card.css">
-<script src="word-card.js" defer></script>
+<link rel="stylesheet" href="word-card.css?v=20270101-android1">
+<script src="word-card.js?v=20270101-android1" defer></script>
 </head>
 <body>
 <header class="sitebar"><a class="home" href="index.html" aria-label="KOTOBABITO ホーム"><img src="HPlogo透明.png" alt="KOTOBABITO" width="112" height="45"></a><a href="index.html">ホームへ戻る</a></header>
@@ -50,7 +50,12 @@
 <div class="save-row"><button type="button" id="save-png" disabled>PNGで保存</button><button type="button" id="save-pdf" disabled>PDFで保存</button></div>
 <p id="save-status" class="hint" aria-live="polite"></p>
 <button type="button" id="save-prepared" class="save-prepared" hidden>保存先を選ぶ</button>
-<div class="save-help"><p><strong>PNG（画像）</strong>：写真アプリやSNS向け。iPhoneでは共有メニューの「画像を保存」、または表示された画像を長押しして保存してください。</p><p><strong>PDF（書類）</strong>：印刷やファイル管理向け。iPhoneでは共有メニューの「ファイルに保存」を選んでください（写真アプリには保存できません）。</p><p>両方の形式で保存できます。保存後も入力内容とデザインはそのままです。</p></div>
+<div id="android-save" class="android-save" hidden>
+<a id="android-download" class="save-prepared" download>ダウンロード</a>
+<details id="android-preview" hidden><summary>画像を長押しして保存する</summary><p>下の画像を長押しし、「画像をダウンロード」などを選んでください。</p><img id="android-image" alt="保存用の完成カード"></details>
+<p>保存できない場合は、Chromeでこのページを開いてお試しください。LINEなどのアプリ内ブラウザでは保存できない場合があります。</p>
+</div>
+<div class="save-help"><p><strong>PNG（画像）</strong>：写真アプリやSNS向け。iPhoneでは共有メニューの「画像を保存」、または表示された画像を長押しして保存してください。</p><p><strong>PDF（書類）</strong>：印刷やファイル管理向け。iPhoneでは共有メニューの「ファイルに保存」を選んでください（写真アプリには保存できません）。</p><p>Androidでは端末の「ダウンロード」フォルダをご確認ください。<br>両方の形式で保存できます。保存後も入力内容とデザインはそのままです。</p></div>
 </section>
 </div>
 <aside class="privacy"><strong>あなたの言葉は、あなたのもの。</strong><p>入力内容は外部に送信しません。ページを閉じたり再読み込みしたりすると消えます。作成履歴は残さないため、完成したカードは忘れずに保存してください。</p></aside>
