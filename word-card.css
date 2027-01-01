@@ -23,3 +23,6 @@ input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--bo
 .save-help{font-size:12px;line-height:1.65;color:var(--muted);text-align:left;margin:10px auto 0;max-width:400px}.save-help p{margin:5px 0}.save-help strong{color:var(--ink)}.save-prepared{min-height:44px;padding:8px 20px;border:1px solid #382b1b;border-radius:7px;background:#382b1b;color:#fff9eb;font-weight:600}
 
 .android-save{margin:10px auto 0;max-width:400px;color:var(--muted);font-size:12px;line-height:1.65}.android-save .save-prepared{display:inline-flex;align-items:center;text-decoration:none;justify-content:center}.android-save details{margin:10px 0;text-align:left}.android-save summary{cursor:pointer;padding:7px 0;text-decoration:underline}.android-save img{display:block;width:100%;height:auto;margin:auto}.android-save p{margin:5px 0}
+
+.android-alternatives{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:7px 0}.android-alternatives:has(>button[hidden]:first-child+button[hidden]){display:none}.android-alternatives button{font-size:12px;min-height:44px;background:#fffdf9;color:#382b1b;padding:8px 12px}
+.line-save-note{font-size:12px;color:#67513c;background:#f4e9d4;border:1px solid #d6c9b6;border-radius:6px;padding:9px 12px;margin:0 0 14px}

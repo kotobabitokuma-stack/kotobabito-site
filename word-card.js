@@ -7,8 +7,9 @@
   const fields={word:10,reason:60,goal:60,name:20};
   const supportedZodiac={2027:'word-card-assets/2027-sheep.png'};
   const assets={};
-  let design='dark', renderId=0, saving=false, prepared=null, androidUrl=null;
+  let design='dark', renderId=0, saving=false, prepared=null, androidUrl=null, androidFile=null;
   const android=/Android/i.test(navigator.userAgent)&&!!$('android-save');
+  if(android&&/\bLine\//i.test(navigator.userAgent)&&$('line-save-note'))$('line-save-note').hidden=false;
   let dateKey='', zodiacYear=null, date=null, available=false;
   const split = value => typeof Intl.Segmenter==='function' ? [...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(value)].map(x=>x.segment) : Array.from(value);
   const limited=(value,n)=>split(value).slice(0,n).join('');
@@ -129,26 +130,59 @@
     const xref=pos;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');return new Blob(chunks,{type:'application/pdf'});
   }
   function clearPrepared(){
-    prepared=null;$('save-prepared').hidden=true;
+    prepared=null;androidFile=null;$('save-prepared').hidden=true;
     if($('android-save')){
       $('android-save').hidden=true;$('android-download').removeAttribute('href');
       $('android-image').removeAttribute('src');$('android-preview').hidden=true;$('android-preview').open=false;
+      if($('android-share'))$('android-share').hidden=true;
+      if($('android-pick'))$('android-pick').hidden=true;
     }
     if(androidUrl){const old=androidUrl;androidUrl=null;setTimeout(()=>URL.revokeObjectURL(old),60000);}
   }
   function offerAndroidDownload(file){
     // Android's share sheet may not have a local-save destination; keep a genuine
     // download link available for another explicit tap, even if auto-download fails.
-    androidUrl=URL.createObjectURL(file);
+    androidFile=file;androidUrl=URL.createObjectURL(file);
     const link=$('android-download'), png=file.type==='image/png';
     link.href=androidUrl;link.download=file.name;
     link.textContent=(png?'PNG':'PDF')+'をダウンロード';
     $('android-save').hidden=false;
     $('android-preview').hidden=!png;
     if(png)$('android-image').src=androidUrl;
-    $('save-status').textContent='保存ファイルができました。ダウンロード後は端末の「ダウンロード」フォルダをご確認ください。';
+    if($('android-share'))$('android-share').hidden=!canShare(file);
+    if($('android-pick'))$('android-pick').hidden=typeof window.showSaveFilePicker!=='function';
+    $('save-status').textContent='ファイルを作成しました。保存先に見つからない場合は、下の別の保存方法をお試しください。';
     if(navigator.userActivation?.isActive!==false)link.click();
   }
+  // Alternative output methods use only the generated local file, not a server.
+  $('android-share')?.addEventListener('click',async()=>{
+    const file=androidFile;if(!file||!canShare(file)||saving)return;
+    saving=true;render();
+    try{if(!await tryShare(file))$('save-status').textContent='共有メニューを開けませんでした。ダウンロードなど別の方法をご利用ください。';}
+    finally{saving=false;schedule();}
+  });
+  $('android-pick')?.addEventListener('click',async()=>{
+    const file=androidFile;if(!file||typeof window.showSaveFilePicker!=='function'||saving)return;
+    saving=true;render();
+    try{
+      const ext=file.type==='image/png'?'.png':'.pdf';
+      const handle=await window.showSaveFilePicker({suggestedName:file.name,types:[{description:ext==='.png'?'PNG画像':'PDF書類',accept:{[file.type]:[ext]}}]});
+      const stream=await handle.createWritable();
+      try{await stream.write(file);await stream.close();}
+      catch(error){try{await stream.abort();}catch{}throw error;}
+      $('save-status').textContent='選択した場所に保存しました。';
+    }catch(error){
+      $('save-status').textContent=error?.name==='AbortError'?'保存をキャンセルしました。もう一度保存できます。':'保存先を選べませんでした。ダウンロードなど別の方法をご利用ください。';
+    }finally{saving=false;schedule();}
+  });
+  $('android-preview')?.addEventListener('toggle',()=>{
+    const file=androidFile,preview=$('android-preview'),img=$('android-image');
+    if(!preview.open||!file||file.type!=='image/png'||img.src.startsWith('data:'))return;
+    // A data-URI image offers the browser's native long-press route without a blob download.
+    const reader=new FileReader();
+    reader.onload=()=>{if(androidFile===file&&preview.open&&typeof reader.result==='string')img.src=reader.result;};
+    reader.readAsDataURL(file);
+  });
   function download(file){
     const link=document.createElement('a'),url=URL.createObjectURL(file);
     link.href=url;link.download=file.name;link.rel='noopener';link.target='_blank';
