@@ -26,3 +26,6 @@ input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--bo
 
 .android-alternatives{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:7px 0}.android-alternatives:has(>button[hidden]:first-child+button[hidden]){display:none}.android-alternatives button{font-size:12px;min-height:44px;background:#fffdf9;color:#382b1b;padding:8px 12px}
 .line-save-note{font-size:12px;color:#67513c;background:#f4e9d4;border:1px solid #d6c9b6;border-radius:6px;padding:9px 12px;margin:0 0 14px}
+
+/* A compact example below the editor: no changes to the card/canvas layout. */
+.word-card-guide{border-top:1px solid #e4d9ca;margin-top:25px;padding-top:14px;color:var(--muted);font-size:13px}.word-card-guide h2{color:var(--ink);margin:0 0 6px}.word-card-guide>p{margin:0 0 8px}.word-card-example summary{cursor:pointer;color:#69502f;text-decoration:underline;padding:7px 0}.word-card-example figure{max-width:480px;margin:8px auto 0}.word-card-example img{display:block;width:100%;height:auto}.word-card-example figcaption{margin-top:5px;font-size:12px;line-height:1.65}
