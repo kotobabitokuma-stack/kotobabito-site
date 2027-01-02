@@ -30,14 +30,16 @@
     <link rel="stylesheet" href="../tsuzuru.css" />
     <link rel="stylesheet" href="../blog-language.css" />
     <script src="../script.js" defer></script>
-    <script src="/analytics-visitor.js?v=20261228"></script>
+    <script src="/analytics-visitor.js?v=20270102-visitor2"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5PMWLNDNH3"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('set', window.KotobabitoAnalytics ? window.KotobabitoAnalytics.parameters() : { visitor_type: 'public', ai_referral_source: 'not_detected' });
+      const kotobabitoVisit = window.KotobabitoAnalytics ? window.KotobabitoAnalytics.parameters() : { visitor_type: 'unknown', ai_referral_source: 'not_detected' };
       gtag('js', new Date());
-      gtag('config', 'G-5PMWLNDNH3');
+      gtag('set', kotobabitoVisit);
+      gtag('config', 'G-5PMWLNDNH3', Object.assign({ send_page_view: false }, kotobabitoVisit));
+      gtag('event', 'page_view', Object.assign({ send_to: 'G-5PMWLNDNH3' }, kotobabitoVisit));
     </script>
   </head>
   <body class="tsuzuru-page tsuzuru-article-page">

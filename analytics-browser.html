@@ -16,7 +16,7 @@
     button:disabled{opacity:.55;cursor:default} button:focus-visible,a:focus-visible{outline:3px solid #8c65b4;outline-offset:3px}
     a.home{color:#65458c;padding-left:0} .note{font-size:14px;color:#605753}
   </style>
-  <script src="/analytics-visitor.js?v=20261228" defer></script>
+  <script src="/analytics-visitor.js?v=20270102-visitor2" defer></script>
 </head>
 <body>
   <main>
@@ -27,6 +27,7 @@
       <p>自分の確認アクセスを一般訪問者と区別したい場合は、このブラウザを管理者アクセスとして登録してください。</p>
       <div class="actions">
         <button id="register" type="button" disabled>管理者として登録</button>
+        <button id="development" type="button" class="secondary" disabled>開発・動作確認用として登録</button>
         <button id="unregister" type="button" class="secondary" disabled>登録を解除</button>
       </div>
       <p id="message" role="status" aria-live="polite"></p>
@@ -42,18 +43,20 @@
       const message = document.getElementById('message');
       if (!api) { status.textContent = '設定を読み込めませんでした。再読み込みしてください。'; return; }
       function render() {
-        const admin = api.visitorType() === 'admin';
-        status.textContent = admin ? '現在：管理者アクセス' : '現在：一般訪問者アクセス';
-        document.getElementById('register').disabled = admin;
-        document.getElementById('unregister').disabled = !admin;
+        const type = api.visitorType();
+        status.textContent = '現在：' + ({ admin: '管理者アクセス', public: '一般訪問者アクセス', development: '開発・動作確認アクセス' }[type]);
+        document.getElementById('register').disabled = type === 'admin';
+        document.getElementById('development').disabled = type === 'development';
+        document.getElementById('unregister').disabled = type === 'public';
       }
-      function change(enabled) {
-        const ok = api.setAdmin(enabled);
-        message.textContent = ok ? (enabled ? '登録しました。次のページから管理者として記録します。' : '解除しました。次のページから一般訪問者として記録します。') : '保存または解除できませんでした。ブラウザの保存設定をご確認ください。';
+      function change(type) {
+        const ok = api.setVisitor(type);
+        message.textContent = ok ? ({admin:'登録しました。次のページから管理者として記録します。',development:'登録しました。次のページから開発・動作確認として記録します。',public:'解除しました。次のページから一般訪問者として記録します。'}[type]) : '保存または解除できませんでした。ブラウザの保存設定をご確認ください。';
         render();
       }
-      document.getElementById('register').addEventListener('click', () => change(true));
-      document.getElementById('unregister').addEventListener('click', () => change(false));
+      document.getElementById('register').addEventListener('click', () => change('admin'));
+      document.getElementById('development').addEventListener('click', () => change('development'));
+      document.getElementById('unregister').addEventListener('click', () => change('public'));
       window.addEventListener('pageshow', render);
       window.addEventListener('storage', render);
       render();

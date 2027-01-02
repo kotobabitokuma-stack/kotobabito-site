@@ -24,24 +24,30 @@
       else window[storage].setItem(name, value);
     } catch (_) { /* Storage can be blocked. */ }
   }
-  function readCookie() {
-    try { return document.cookie.split(';').some(part => part.trim() === cookieKey + '=1'); }
+  function readCookie(value) {
+    try { return document.cookie.split(';').some(part => part.trim() === cookieKey + '=' + value); }
     catch (_) { return false; }
   }
   function visitorType() {
-    return readStorage('localStorage', key) === '1' || readCookie() ? 'admin' : 'public';
+    const saved = readStorage('localStorage', key);
+    if (saved === '1' || saved === '2') return saved === '1' ? 'admin' : 'development';
+    if (readCookie('2')) return 'development';
+    return readCookie('1') ? 'admin' : 'public';
   }
-  function setAdmin(enabled) {
-    writeStorage('localStorage', key, enabled ? '1' : null);
+  function setVisitor(type) {
+    if (!['admin', 'public', 'development'].includes(type)) return false;
+    const value = type === 'admin' ? '1' : type === 'development' ? '2' : null;
+    writeStorage('localStorage', key, value);
     // Host-only, no user ID; no sharing with the app subdomains.
     try {
       if (location.protocol === 'https:') {
-        document.cookie = cookieKey + '=' + (enabled ? '1' : '') +
-          '; Path=/; Secure; SameSite=Lax; Max-Age=' + (enabled ? 31536000 : 0);
+        document.cookie = cookieKey + '=' + (value || '') +
+          '; Path=/; Secure; SameSite=Lax; Max-Age=' + (value ? 31536000 : 0);
       }
     } catch (_) { /* Local storage may still work. */ }
-    return visitorType() === (enabled ? 'admin' : 'public');
+    return visitorType() === type;
   }
+  function setAdmin(enabled) { return setVisitor(enabled ? 'admin' : 'public'); }
   function fromValue(value, index) {
     const normalized = (value || '').trim().toLowerCase();
     const match = providers.find(provider => provider[index].includes(normalized));
@@ -75,5 +81,5 @@
     if (event.key === key || event.key === null) refreshVisitorType();
   });
   window.addEventListener('pageshow', event => { if (event.persisted) refreshVisitorType(); });
-  window.KotobabitoAnalytics = { visitorType, setAdmin, parameters };
+  window.KotobabitoAnalytics = { visitorType, setAdmin, setVisitor, parameters };
 }());
